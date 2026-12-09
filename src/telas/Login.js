@@ -1,9 +1,13 @@
 import { useState } from 'react';
-import { Image, KeyboardAvoidingView, Pressable, StyleSheet, Text, TextInput, View, } from 'react-native';
+import { Image, KeyboardAvoidingView, Pressable, StyleSheet, Text, TextInput, View, ActivityIndicator, } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import api, { mensagensDeErro } from '../../api';
+import { useAuth } from '../contextos/AuthContext';
 import { useNavigation } from '@react-navigation/native';
 
 export default function Login() {
+    const { login } = useAuth();
+    const [carregando, setCarregando] = useState(false);
     const [email, setEmail] = useState('');
     const [senha, setSenha] = useState('');
     const [mostrarSenha, setMostrarSenha] = useState(false);
@@ -20,6 +24,27 @@ export default function Login() {
         console.log('Entrando com', email);
     }
 
+    async function entrar() {
+        if (email.trim() === '' || senha === '') {
+            setErro('Preencha o e-mail e a senha.');
+            return;
+        }
+        setErro('');
+        setCarregando(true);
+        try {
+            const resposta = await api.post('/auth/login', {
+                email: email.trim(),
+                senha,
+            });
+            const { token, usuario } = resposta.data;
+            await login(usuario, token);
+        } catch (e) {
+            setErro(mensagensDeErro(e).join('\n'));
+        } finally {
+            setCarregando(false);
+        }
+    }
+
     return (
         <SafeAreaView style={styles.tela}>
             <KeyboardAvoidingView behavior="padding" style={styles.conteudo}>
@@ -32,7 +57,7 @@ export default function Login() {
                 </Pressable>
                 <Text style={styles.titulo}>TaskFlow</Text>
                 <Text style={styles.subtitulo}>Gerencie suas tarefas</Text>
-                <Text style={styles.rotulo}>E-mail</Text>
+                <Text style={styles.rotulo}>E-mail-1</Text>
                 <TextInput
                     style={styles.campo}
                     placeholder="seu@email.com"
@@ -65,6 +90,7 @@ export default function Login() {
                 {erro !== '' && <Text style={styles.erro}>{erro}</Text>}
                 <Pressable
                     onPress={entrar}
+                    disabled={carregando}
                     accessibilityRole="button"
                     style={({ pressed }) => [
                         styles.botao,
@@ -72,7 +98,11 @@ export default function Login() {
                         pressed && styles.botaoPressionado,
                     ]}
                 >
-                    <Text style={styles.textoBotao}>Entrar</Text>
+                    {carregando ? (
+                        <ActivityIndicator color="#FFFFFF" />
+                    ) : (
+                        <Text style={styles.textoBotao}>Entrar</Text>
+                    )}
                 </Pressable>
                 <Pressable
                     onPress={() => console.log('Esqueci minha senha')}
