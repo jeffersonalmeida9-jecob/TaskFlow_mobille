@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Image, KeyboardAvoidingView, Pressable, StyleSheet, Text, TextInput, View, ActivityIndicator, } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import api, { mensagensDeErro } from '../../api';
-import { useAuth } from '../contextos/AuthContext';
+import api, { mensagensDeErro } from '../../../api';
+import { useAuth } from '../../contextos/AuthContext';
 import { useNavigation } from '@react-navigation/native';
 
 export default function Login() {
@@ -53,7 +53,7 @@ export default function Login() {
                     accessibilityRole="button"
                     accessibilityLabel="Ir para a tela Sobre"
                 >
-                    <Image source={require('../../assets/Gemini_Generated_Image_uscsqauscsqauscs.png')} style={styles.logo}/>
+                    <Image source={require('../../../assets/Gemini_Generated_Image_uscsqauscsqauscs.png')} style={styles.logo}/>
                 </Pressable>
                 <Text style={styles.titulo}>TaskFlow</Text>
                 <Text style={styles.subtitulo}>Gerencie suas tarefas</Text>
