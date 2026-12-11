@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Image, KeyboardAvoidingView, Pressable, StyleSheet, Text, TextInput, View, ActivityIndicator, } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import api, { mensagensDeErro } from '../../../api';
-import { useAuth } from '../../contextos/AuthContext';
-import { useNavigation } from '@react-navigation/native';
+import api, { mensagensDeErro } from '../../api';
+import { useAuth } from '../contextos/AuthContext';
+import { router } from 'expo-router';
 
 export default function Login() {
     const { login } = useAuth();
@@ -12,17 +12,6 @@ export default function Login() {
     const [senha, setSenha] = useState('');
     const [mostrarSenha, setMostrarSenha] = useState(false);
     const [erro, setErro] = useState('');
-
-    const navigation = useNavigation();
-
-    function entrar() {
-        if (email.trim() === '' || senha === '') {
-            setErro('Preencha o e-mail e a senha.');
-            return;
-        }
-        setErro('');
-        console.log('Entrando com', email);
-    }
 
     async function entrar() {
         if (email.trim() === '' || senha === '') {
@@ -53,11 +42,11 @@ export default function Login() {
                     accessibilityRole="button"
                     accessibilityLabel="Ir para a tela Sobre"
                 >
-                    <Image source={require('../../../assets/Gemini_Generated_Image_uscsqauscsqauscs.png')} style={styles.logo}/>
+                    <Image source={require('../../assets/Gemini_Generated_Image_uscsqauscsqauscs.png')} style={styles.logo}/>
                 </Pressable>
                 <Text style={styles.titulo}>TaskFlow</Text>
                 <Text style={styles.subtitulo}>Gerencie suas tarefas</Text>
-                <Text style={styles.rotulo}>E-mail-1</Text>
+                <Text style={styles.rotulo}>E-mail</Text>
                 <TextInput
                     style={styles.campo}
                     placeholder="seu@email.com"
